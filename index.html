@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Архитектурное бюро по проектированию загородных домов</title>
+    <meta name="description" content="В нашем бюро вы найдете множество готовых проектов или мы сделаем их под ключ. ООО Бюро" />
+    <link rel="stylesheet" href="style/style.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a class="logo" href="#">Бюро</a>
+            <nav class="nav" id="nav">
+                <a href="#">Главная</a>
+                <a href="#">О нас</a>
+                <a href="#">Проекты</a>
+            </nav>
+        </div>
+    </header>
+    <section class="hero" id="top">
+        <div class="container hero-inner">
+            <div>
+                <p class="hero-kicker">Описание сверху</p>
+                <h1>Архитектурное Бюро</h1>
+                <p class="hero-lead">Описание снизу</p>
+                <div class="hero-actions">
+                    <a class="btn btn-caramel" href="#Form1">Заказать</a>
+                    <a class="btn btn-light" href="#menu">Ознакомиться с проектом</a>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <img src="block1.png" alt="Проект загородного дома" width="900" height="900">
+            </div>
+        </div>
+    </section>
+    <section class="section section-cream" id="menu">
+        <div class="container">
+            <div class="section-head">
+                <h2>Прайс</h2>
+                <p>Цены на наши услуги.</p>
+            </div>
+            <ul class="menu">
+                <li>
+                    <span class="menu-name">Кейс №1</span><span class="menu-line"></span>
+                    <span class="menu-price">1000 rub.</span>
+                    <span class="menu-desc">Недорого!</span>
+                </li>
+                <li>
+                    <span class="menu-name">Кейс №2</span><span class="menu-line"></span>
+                    <span class="menu-price">1000 rub.</span>
+                    <span class="menu-desc">Недорого!</span>
+                </li>
+                <li>
+                    <span class="menu-name">Кейс №3</span><span class="menu-line"></span>
+                    <span class="menu-price">1000 rub.</span>
+                    <span class="menu-desc">Недорого!</span>
+                </li>
+                <li>
+                    <span class="menu-name">Кейс №4</span><span class="menu-line"></span>
+                    <span class="menu-price">1000 rub.</span>
+                    <span class="menu-desc">Недорого!</span>
+                </li>
+                <li>
+                    <span class="menu-name">Кейс №5</span><span class="menu-line"></span>
+                    <span class="menu-price">1000 rub.</span>
+                    <span class="menu-desc">Недорого!</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container form-inner">
+            <div class="form-info">
+                <h2>Оставить заявку</h2>
+                <p>Оставьте заявку — перезвоним и обсудим ваш проект.</p>
+                <p>Адрес — ул. Строителей, 12<br>Часы — 9:00 – 19:00<br>Телефон— +7 (900) 123-45-67</p>
+            </div>
+            <form class="form" id="Form1">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="name">Ваше Имя</label>
+                        <input id="name" name="name" type="text" placeholder="Как вас зовут" required/>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Ваш телефон</label>
+                        <input id="phone" name="phone" type="tel" placeholder="+7 999 999 99 99" required/>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="date">Дата и время</label>
+                        <input id="date" name="date" type="datetime-local" required/>
+                    </div>
+                    <div class="field">
+                        <label for="guests">Гостей</label>
+                        <select id="guests" name="guests">
+                            <option selected>1-2 чел</option>
+                            <option>3-4 чел</option>
+                            <option>4+ чел</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-caramel" type="submit">Отправить заявку</button>
+                <div class="form-success" id="formOk">Спасибо! Скоро свяжемся с вами!</div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="section">
+        <div class="container">
+            <p>Бюро - Игорь</p>
+        </div>
+    </footer>
+
+    <script>
+        var form = document.getElementById('Form1');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var zayavka = {
+                name: form.name.value,
+                phone: form.phone.value,
+                date: form.date.value,
+                guests: form.guests.value
+            };
+
+            var list = JSON.parse(localStorage.getItem('zayavki')) || [];
+            list.push(zayavka);
+            localStorage.setItem('zayavki', JSON.stringify(list, null, 2));
+
+            form.classList.add('sent');
+            form.querySelector('.btn').textContent = 'Заявка отправлена';
+            form.reset();
+        });
+    </script>
+</body>
+</html>
+
